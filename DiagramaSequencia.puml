@@ -1,0 +1,46 @@
+@startuml Diagrama de Sequência - Fluxo de Pedido
+
+actor Usuário
+participant RestauranteMain
+participant Restaurante
+participant Cliente
+participant Pedido
+participant ItemPedido
+participant Produto
+participant MetodoPagamento
+
+== Criação do Pedido ==
+Usuário -> RestauranteMain: criarNovoPedido()
+RestauranteMain -> Cliente: new Cliente(nome, telefone)
+Cliente --> RestauranteMain: cliente
+RestauranteMain -> Pedido: new Pedido(cliente)
+Pedido --> RestauranteMain: pedido
+
+== Adição de Itens ==
+loop para cada item
+    Usuário -> RestauranteMain: nomeProduto, quantidade
+    RestauranteMain -> Restaurante: buscarProdutoPorNome(nome)
+    Restaurante --> RestauranteMain: produto
+    RestauranteMain -> ItemPedido: new ItemPedido(produto, quantidade)
+    ItemPedido --> RestauranteMain: item
+    RestauranteMain -> Pedido: adicionarItem(item)
+end
+
+== Finalização do Pedido ==
+Usuário -> RestauranteMain: metodoPagamento
+RestauranteMain -> MetodoPagamento: new PagamentoCartao() ou new PagamentoPix()
+MetodoPagamento --> RestauranteMain: metodo
+RestauranteMain -> Pedido: finalizarPedido(metodo)
+Pedido -> MetodoPagamento: processarPagamento(total, callback)
+MetodoPagamento -> MetodoPagamento: simula processamento
+MetodoPagamento -> Pedido: callback.run()
+Pedido -> Pedido: inicia Thread de preparo
+Pedido --> RestauranteMain: pedido finalizado
+RestauranteMain -> Restaurante: adicionarPedido(pedido)
+
+== Preparo em Background ==
+Pedido -> Thread: new Thread(() -> {preparo})
+Thread -> Thread: sleep(3000)
+Thread -> Pedido: status = PRONTO
+
+@enduml

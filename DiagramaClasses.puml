@@ -1,0 +1,125 @@
+@startuml Diagrama de Classes - Sistema Restaurante
+
+class Cliente {
+    - nome: String
+    - telefone: String
+    + Cliente(nome: String, telefone: String)
+    + getNome(): String
+    + setNome(nome: String): void
+    + getTelefone(): String
+    + setTelefone(telefone: String): void
+    + toString(): String
+}
+
+abstract class Produto {
+    - nome: String
+    - preco: double
+    + Produto(nome: String, preco: double)
+    + getNome(): String
+    + getPreco(): double
+    + {abstract} exibirDetalhes(): void
+}
+
+class Bebida extends Produto {
+    - tipo: String
+    + Bebida(nome: String, preco: double, tipo: String)
+    + getTipo(): String
+    + exibirDetalhes(): void
+}
+
+class PratoPrincipal extends Produto {
+    - ingredientes: String
+    + PratoPrincipal(nome: String, preco: double, ingredientes: String)
+    + getIngredientes(): String
+    + exibirDetalhes(): void
+}
+
+class Sobremesa extends Produto {
+    - vegana: boolean
+    + Sobremesa(nome: String, preco: double, vegana: boolean)
+    + isVegana(): boolean
+    + exibirDetalhes(): void
+}
+
+class ItemPedido {
+    - produto: Produto
+    - quantidade: int
+    + ItemPedido(produto: Produto, quantidade: int)
+    + getProduto(): Produto
+    + getQuantidade(): int
+    + getSubtotal(): double
+    + toString(): String
+}
+
+class Pedido {
+    - cliente: Cliente
+    - itens: List<ItemPedido>
+    - status: StatusPedido
+    - metodoPagamento: MetodoPagamento
+    + Pedido(cliente: Cliente)
+    + adicionarItem(item: ItemPedido): void
+    + calcularTotal(): double
+    + finalizarPedido(metodo: MetodoPagamento): void
+    + getStatus(): StatusPedido
+    + getCliente(): Cliente
+    + getItens(): List<ItemPedido>
+    + toString(): String
+}
+
+class Delivery extends Pedido {
+    - enderecoEntrega: String
+    + Delivery(cliente: Cliente, enderecoEntrega: String)
+    + getEnderecoEntrega(): String
+    + toString(): String
+}
+
+interface MetodoPagamento {
+    + processarPagamento(valor: double, callback: Runnable): void
+}
+
+class PagamentoCartao implements MetodoPagamento {
+    - numeroCartao: String
+    + PagamentoCartao(numeroCartao: String)
+    + processarPagamento(valor: double, callback: Runnable): void
+}
+
+class PagamentoPix implements MetodoPagamento {
+    - chavePix: String
+    + PagamentoPix(chavePix: String)
+    + processarPagamento(valor: double, callback: Runnable): void
+}
+
+enum StatusPedido {
+    PENDENTE
+    EM_PREPARO
+    PRONTO
+    ENTREGUE
+    CANCELADO
+}
+
+class RestauranteException extends Exception {
+    + RestauranteException(message: String)
+    + RestauranteException(message: String, cause: Throwable)
+}
+
+class Restaurante {
+    - cardapio: List<Produto>
+    - pedidos: List<Pedido>
+    + Restaurante()
+    + adicionarPedido(pedido: Pedido): void
+    + exibirCardapio(): void
+    + exibirPedidos(): void
+    + buscarProdutoPorNome(nome: String): Produto
+    + getCardapio(): List<Produto>
+    + getPedidos(): List<Pedido>
+}
+
+Cliente ||--o{ Pedido : associação
+Pedido o-- ItemPedido : agregação
+ItemPedido *-- Produto : composição
+Pedido -- StatusPedido : usa
+Pedido -- MetodoPagamento : usa
+Restaurante o-- Produto : agregação
+Restaurante o-- Pedido : agregação
+
+@enduml
