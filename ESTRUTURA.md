@@ -56,9 +56,17 @@ src/restauranterevisaooo/
 
 ├── 🎮 INTERFACE DO USUÁRIO
 
-│   ├── RestauranteMain.java         [Novo Main - Sequência Didática]
+│   ├── RestauranteMain.java         [Ponto de entrada MVC]
 
 │   └── RestauranteApp.java          [Legado - Descontinuado]
+
+│
+
+├── 🧩 ARQUITETURA MVC
+
+│   ├── mvc/RestauranteController.java  [Controller - fluxo do sistema]
+
+│   └── mvc/RestauranteView.java       [View - exibição e entrada de dados]
 
 │
 

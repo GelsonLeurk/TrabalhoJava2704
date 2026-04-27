@@ -28,21 +28,15 @@ public class Pedido {
         return itens.stream().mapToDouble(ItemPedido::getSubtotal).sum();
     }
 
-    public void finalizarPedido(MetodoPagamento metodo) throws RestauranteException {
+    public void finalizarPedido(MetodoPagamento metodo, Runnable pagamentoSucessoCallback) throws RestauranteException {
         this.metodoPagamento = metodo;
-        // Polimorfismo: lambda e classe anônima
-        metodo.processarPagamento(calcularTotal(), () -> {
-            System.out.println("Pagamento processado com sucesso via " + metodo.getClass().getSimpleName());
-        });
+        metodo.processarPagamento(calcularTotal(), pagamentoSucessoCallback);
 
-        // Iniciar thread para preparo
         new Thread(() -> {
             try {
                 status = StatusPedido.EM_PREPARO;
-                System.out.println("Iniciando preparo do pedido...");
                 Thread.sleep(3000); // Simula tempo de preparo
                 status = StatusPedido.PRONTO;
-                System.out.println("Pedido pronto!");
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }

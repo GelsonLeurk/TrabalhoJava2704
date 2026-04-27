@@ -28,20 +28,6 @@ public class Restaurante {
         pedidos.add(pedido);
     }
 
-    public void exibirCardapio() {
-        System.out.println("=== CARDÁPIO ===");
-        for (Produto p : cardapio) {
-            p.exibirDetalhes();
-        }
-    }
-
-    public void exibirPedidos() {
-        System.out.println("=== PEDIDOS ===");
-        for (Pedido p : pedidos) {
-            System.out.println(p);
-        }
-    }
-
     public Produto buscarProdutoPorNome(String nome) {
         return cardapio.stream().filter(p -> p.getNome().equalsIgnoreCase(nome)).findFirst().orElse(null);
     }
